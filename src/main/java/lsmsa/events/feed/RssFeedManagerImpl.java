@@ -223,11 +223,16 @@ public class RssFeedManagerImpl implements RssFeedManager {
         List<EventItem> sortedEvents = new ArrayList<>(newEvents);
         sortedEvents.sort(Comparator.comparing(EventItem::eventDateStart).reversed());
 
+        int dropped = 0;
         for (EventItem event : sortedEvents) {
             if (eventFilter.shouldKeep(event)) {
                 addEventItem(doc, channel, event);
+            } else {
+                dropped++;
             }
         }
+        LOG.info("Added {} new item(s), dropped {} older than {} days",
+            sortedEvents.size() - dropped, dropped, config.getRetentionDays());
 
         // Import existing items if feed exists
         importExistingEvents(doc, channel, new File(existingFeedPath));

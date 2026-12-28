@@ -52,7 +52,7 @@ public final class EventsHarvesterApplication {
             new EventsHarvesterApplication().run(outputFile);
             LOG.info("Harvesting completed successfully");
         } catch (Exception e) {
-            LOG.error("Application failed with error", e);
+            LOG.error("Harvesting FAILED", e);
             System.exit(1);
         }
     }

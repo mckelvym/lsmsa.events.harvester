@@ -17,7 +17,7 @@ public class ScraperConfigurationImpl implements ScraperConfiguration {
         "Latest news from Louisiana School for Math, Science, and the Arts";
     private static final String FEED_TITLE = "LSMSA School News";
     private static final Duration PAGE_LOAD_TIMEOUT = Duration.ofSeconds(10);
-    private static final int RETENTION_DAYS = 7;
+    private static final int RETENTION_DAYS = 90;
     private static final String USER_AGENT = "Mozilla/5.0 (compatible; LSMSANewsBot/1.0)";
 
     @Override
