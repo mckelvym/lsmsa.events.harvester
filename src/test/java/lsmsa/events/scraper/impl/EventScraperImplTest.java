@@ -1,6 +1,7 @@
 package lsmsa.events.scraper.impl;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -14,6 +15,7 @@ import lsmsa.events.config.ScraperConfiguration;
 import lsmsa.events.config.impl.ScraperConfigurationImpl;
 import lsmsa.events.domain.EventItem;
 import lsmsa.events.parser.EventParser;
+import lsmsa.events.scraper.ScrapeException;
 import lsmsa.events.webdriver.PageLoader;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
@@ -73,10 +75,11 @@ class EventScraperImplTest {
     }
 
     @Test
-    void scrapeEventsReturnsEmptyListWhenPageLoadFails() {
+    void scrapeEventsThrowsWhenPageLoadFails() {
         when(pageLoader.loadPage(anyString(), anyString()))
             .thenThrow(new IllegalStateException("boom"));
 
-        assertThat(scraper.scrapeEvents(Set.of())).isEmpty();
+        assertThatThrownBy(() -> scraper.scrapeEvents(Set.of()))
+            .isInstanceOf(ScrapeException.class);
     }
 }
